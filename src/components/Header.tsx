@@ -1,12 +1,13 @@
-import { useAppSelector } from "../store"
-import { useCurrentLesson } from "../store/slices/player"
+import { useStore, useZustandCurrentLesson, useZustandCurrentModule } from "../zustand-store"
 
 export function Header() {
 
-    const { currentModule, currentLesson }  = useCurrentLesson()
-    const isCourseLoading = useAppSelector((state) => state.player.isLoading)
+    const currentLesson  = useZustandCurrentLesson()
+    const currentModule  = useZustandCurrentModule()
 
-    if (isCourseLoading) {
+    const isLoading = useStore((state) => state.isLoading)
+
+    if (isLoading) {
         return <h1 className="text-2xl font-bold">Carregando...</h1>
     }
      

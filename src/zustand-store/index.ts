@@ -1,7 +1,6 @@
 import { create } from "zustand"
 import { api } from "../libs/axios"
 
-
 interface Course {
   id: number
   modules: Array<{
@@ -89,3 +88,16 @@ export const useStore = create<ZustandPlayerState>((set, get) => {
         }
     }
 })
+
+export const useZustandCurrentModule = () =>
+  useStore((state) => {
+    return state.course?.modules[state.currentModuleIndex]
+  })
+
+export const useZustandCurrentLesson = () =>
+  useStore((state) => {
+    const module =
+      state.course?.modules[state.currentModuleIndex]
+
+    return module?.lessons[state.currentLessonIndex]
+  })

@@ -1,21 +1,14 @@
 import ReactPlayer from 'react-player'
-
-import { next, useCurrentLesson } from '../store/slices/player'
-import { useAppDispatch, useAppSelector } from '../store'
 import { Loader } from 'lucide-react'
+import { useStore, useZustandCurrentLesson } from '../zustand-store'
 
 export function Video() {
 
-    const { currentLesson } = useCurrentLesson()
+    const  currentLesson = useZustandCurrentLesson()
 
-    const dispatch = useAppDispatch()
+    const isCourseLoading = useStore((state) => state.isLoading)
 
-    const isCourseLoading = useAppSelector((state) => state.player.isLoading)
-
-    function handlePlayNext() {
-
-        dispatch(next())
-    }
+    const next = useStore((state) => state.next)
 
     return (
         <div className="w-full bg-zinc-950 aspect-video">
@@ -31,7 +24,7 @@ export function Video() {
                 height="100%"
                 controls
                 src={`https://youtu.be/${currentLesson?.id}`}
-                onEnded={handlePlayNext}
+                onEnded={() =>  next()}
                 playing
                 />
                 )

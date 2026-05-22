@@ -2,18 +2,19 @@ import { MessageCircle } from "lucide-react";
 import { Header } from "../components/Header";
 import { Video } from "../components/Video";
 import { Module } from "../components/Module";
-import { useAppDispatch, useAppSelector } from "../store";
 import { useEffect } from "react";
-import { loadCourse } from "../store/slices/player";
+import { useStore } from "../zustand-store";
+
 
 export function Player(){
 
-    const dispatch = useAppDispatch()
+    const course = useStore((state) => state.course)
+    const load = useStore((state) => state.load)
 
-    const modules = useAppSelector((state) => state.player.course?.modules)
-
+    const modules = course?.modules
+    
     useEffect(() => {
-        dispatch(loadCourse())
+        load()
     }, [])
 
     return (

@@ -2,8 +2,7 @@ import * as Collapsible from "@radix-ui/react-collapsible";
 
 import { ChevronDown } from "lucide-react";
 import { Lesson } from "./Lesson";
-import { useAppDispatch, useAppSelector } from "../store";
-import { play } from "../store/slices/player";
+import { useStore } from "../zustand-store";
 
 interface ModuleProps {
     moduleIndex: number
@@ -13,16 +12,10 @@ interface ModuleProps {
 
 export function Module({moduleIndex, title, amountOfLessons}: ModuleProps) {
 
-    const { currentModuleIndex, currentLessonIndex } = useAppSelector((state) => {
-
-        const { currentModuleIndex, currentLessonIndex } = state.player
-
-        return { currentModuleIndex, currentLessonIndex }
-    })
-
-    const lessons = useAppSelector((state) => state.player.course?.modules[moduleIndex].lessons)
-
-    const dispatch = useAppDispatch()
+    const  currentModuleIndex  = useStore((state) => state.currentModuleIndex)
+    const  currentLessonIndex  = useStore((state) => state.currentLessonIndex)
+    const  play  = useStore((state) => state.play)
+    const  lessons  = useStore((state) => state.course?.modules[moduleIndex].lessons)
 
     return (
         <Collapsible.Root className="group" defaultOpen={moduleIndex == 0}>
@@ -48,7 +41,7 @@ export function Module({moduleIndex, title, amountOfLessons}: ModuleProps) {
                                 key={l.id} 
                                 title={l.title} 
                                 duration={l.duration}
-                                onPlay={() => dispatch(play([moduleIndex, lessonIndex]))}
+                                onPlay={() => play([moduleIndex, lessonIndex])}
                                 isCurrent={isCurrent}
                                 />
                             )
